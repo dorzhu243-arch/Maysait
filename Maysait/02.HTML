@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин мобильных игр</title>
+    <style>
+        /* Основные стили */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: black; /* Фон черный цвет */
+            color: #fff; /* Белый цвет текста */
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            text-align: center;
+            background-color: #ffc107;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .games-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .product {
+            width: calc(33.333% - 20px); /* Три колонки */
+            vertical-align: top;
+            margin: 10px;
+            padding: 20px;
+            background-color: #2b2b2b; /* Темно-серый фон карточек */
+            box-shadow: 0 5px 15px rgba(0,0,0,.3);
+            transition: transform .3s ease-in-out, box-shadow .3s ease-in-out;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,.5);
+        }
+
+        .product h2,
+        .product p {
+            color: #fff; /* Белые надписи */
+            font-weight: normal;
+        }
+
+        .product h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .product p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .product img {
+            max-width: 100%;
+            height: 200px; /* Фиксированная высота для изображений */
+            object-fit: cover; /* Масштабирование с сохранением пропорций */
+            display: block;
+            margin: 0 auto 15px auto;
+            border-radius: 5px;
+        }
+
+        .button-buy {
+            cursor: pointer;
+            background-color: #28a745;
+            color: white;
+            border-radius: 5px;
+            padding: 12px 25px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            transition: all 0.3s linear;
+            margin-top: 15px;
+        }
+
+        .button-buy:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        /* Стили для модального окна */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #333;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: white;
+            text-decoration: none;
+        }
+
+        .modal h3 {
+            margin-top: 0;
+            color: #ffc107;
+        }
+
+        .modal p {
+            margin-bottom: 20px;
+        }
+
+        .modal label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .modal input[type="text"],
+        .modal input[type="email"],
+        .modal input[type="number"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #555;
+            background-color: #444;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .modal .button-buy {
+            display: inline-block;
+            width: auto;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Стилізація для адаптивної верстки */
+        @media (max-width: 1024px) {
+            .product {
+                width: calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product {
+                width: calc(50% - 20px);
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product {
+                width: calc(100% - 20px);
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .modal-content {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка страницы -->
+    <header class="header">
+        <h1>Магазин мобильных игр</h1>
+    </header>
+
+    <!-- Основная секция товаров -->
+    <section class="games-container">
+        <div class="product">
+            <img src="images/moballegends.jpg" alt="Mobile Legends: Bang Bang">
+            <h2>Mobile Legends: Bang Bang</h2>
+            <p>Погрузись в мир захватывающих сражений 5 на 5. Стратегические бои, уникальные герои и постоянные обновления.</p>
+            <button class="button-buy" onclick="openBuyModal('Mobile Legends: Bang Bang', 9.99)">Купить ($9.99)</button>
+        </div>
+        <div class="product">
+            <img src="images/needforspit.jpg" alt="Need for Speed No Limits">
+            <h2>Need for Speed No Limits</h2>
+            <p>Покори улицы городов на головокружительной скорости! Гоночная аркада с возможностью тюнинга и масштабными заездами.</p>
+            <button class="button-buy" onclick="openBuyModal('Need for Speed No Limits', 7.99)">Купить ($7.99)</button>
+        </div>
+        <div class="product">
+            <img src="images/genshinimpact.jpg" alt="Genshin Impact">
+            <h2>Genshin Impact</h2>
+            <p>Отправляйся в фэнтезийный мир Тейват! Исследуй огромный открытый мир, сражайся с врагами и раскрывай тайны.</p>
+            <button class="button-buy" onclick="openBuyModal('Genshin Impact', 0.00)">Бесплатно</button>
+        </div>
+        <div class="product">
+            <img src="images/pubgmobile.jpg" alt="PUBG Mobile">
+            <h2>PUBG Mobile</h2>
+            <p>Стань последним выжившим на поле боя! Динамичные перестрелки, реалистичная графика и множество режимов игры.</p>
+            <button class="button-buy" onclick="openBuyModal('PUBG Mobile', 0.00)">Бесплатно</button>
+        </div>
+        <div class="product">
+            <img src="images/callofdutymobile.jpg" alt="Call of Duty: Mobile">
+            <h2>Call of Duty: Mobile</h2>
+            <p>Легендарный шутер на твоем мобильном устройстве! Классический мультиплеер, зомби-режим и потрясающая графика.</p>
+            <button class="button-buy" onclick="openBuyModal('Call of Duty: Mobile', 0.00)">Бесплатно</button>
+        </div>
+        <div class="product">
+            <img src="images/clashofclans.jpg" alt="Clash of Clans">
+            <h2>Clash of Clans</h2>
+            <p>Построй свою деревню, тренируй армию и захватывай территории! Стратегическая игра с миллионами игроков по всему миру.</p>
+            <button class="button-buy" onclick="openBuyModal('Clash of Clans', 0.00)">Бесплатно</button>
+        </div>
+        <div class="product">
+            <img src="images/pokemonGO.jpg" alt="Pokémon GO">
+            <h2>Pokémon GO</h2>
+            <p>Лови покемонов в реальном мире! Отправляйся на приключения, сражайся в битвах и собирай свою коллекцию.</p>
+            <button class="button-buy" onclick="openBuyModal('Pokémon GO', 0.00)">Бесплатно</button>
+        </div>
+        <div class="product">
+            <img src="images/freefire.jpg" alt="Garena Free Fire">
+            <h2>Garena Free Fire</h2>
+            <p>Короткие, но напряженные битвы на выживание. Собирай снаряжение, сражайся и стань последним героем!</p>
+            <button class="button-buy" onclick="openBuyModal('Garena Free Fire', 0.00)">Бесплатно</button>
+        </div>
+        <div class="product">
+            <img src="images/asphalt9.jpg" alt="Asphalt 9: Legends">
+            <h2>Asphalt 9: Legends</h2>
+            <p>Ощути адреналин в самых быстрых уличных гонках! Невероятные прыжки, трюки и потрясающие автомобили.</p>
+            <button class="button-buy" onclick="openBuyModal('Asphalt 9: Legends', 5.99)">Купить ($5.99)</button>
+        </div>
+        <div class="product">
+            <img src="images/brawlstars.jpg" alt="Brawl Stars">
+            <h2>Brawl Stars</h2>
+            <p>Быстрые многопользовательские битвы 3 на 3! Множество уникальных бойцов с разными способностями.</p>
+            <button class="button-buy" onclick="openBuyModal('Brawl Stars', 0.00)">Бесплатно</button>
+        </div>
+        <div class="product">
+            <img src="images/minecraftpocketedition.jpg" alt="Minecraft Pocket Edition">
+            <h2>Minecraft Pocket Edition</h2>
+            <p>Стройте, исследуйте и выживайте в блочном мире! Безграничные возможности для творчества и приключений.</p>
+            <button class="button-buy" onclick="openBuyModal('Minecraft Pocket Edition', 6.99)">Купить ($6.99)</button>
+        </div>
+        <div class="product">
+            <img src="images/stardewvalley.jpg" alt="Stardew Valley">
+            <h2>Stardew Valley</h2>
+            <p>Переезжайте в долину и начните новую жизнь! Выращивайте урожай, ухаживайте за животными и налаживайте отношения.</p>
+            <button class="button-buy" onclick="openBuyModal('Stardew Valley', 3.99)">Купить ($3.99)</button>
+        </div>
+    </section>
+
+    <!-- Модальное окно покупки -->
+    <div id="buyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeBuyModal()">×</span>
+            <h3 id="modalGameTitle"></h3>
+            <p>Цена: <span id="modalGamePrice"></span></p>
+            <label for="playerName">Ваш никнейм:</label>
+            <input type="text" id="playerName" placeholder="Введите ваш никнейм">
+
+            <label for="playerEmail">Ваш email:</label>
+            <input type="email" id="playerEmail" placeholder="Введите ваш email">
+
+            <label for="paymentMethod">Способ оплаты:</label>
+            <select id="paymentMethod">
+                <option value="card">Банковская карта</option>
+                <option value="paypal">PayPal</option>
+                <option value="qiwi">QIWI Кошелек</option>
+                <option value="webmoney">WebMoney</option>
+            </select>
+
+            <button class="button-buy" onclick="confirmPurchase()">Подтвердить покупку</button>
+        </div>
+    </div>
+
+
+    <!-- Скрипт -->
+    <script>
+        let currentGameTitle = "";
+        let currentGamePrice = 0;
+
+        function openBuyModal(title, price) {
+            currentGameTitle = title;
+            currentGamePrice = price;
+            document.getElementById("modalGameTitle").innerText = title;
+            document.getElementById("modalGamePrice").innerText = price === 0 ? "Без оплаты" : `$${price.toFixed(2)}`;
+            document.getElementById("buyModal").style.display = "block";
+        }
+
+        function closeBuyModal() {
+            document.getElementById("buyModal").style.display = "none";
+            // Очищаем поля при закрытии, если нужно
+            document.getElementById("playerName").value = "";
+            document.getElementById("playerEmail").value = "";
+            document.getElementById("paymentMethod").value = "card";
+        }
+
+        function confirmPurchase() {
+            const playerName = document.getElementById("playerName").value;
+            const playerEmail = document.getElementById("playerEmail").value;
+            const paymentMethod = document.getElementById("paymentMethod").value;
+
+            if (!playerName || !playerEmail) {
+                alert("Пожалуйста, введите ваш никнейм и email.");
+                return;
+            }
+
+            // Здесь можно добавить реальную логику обработки покупки:
+            // - Отправка данных на сервер
+            // - Интеграция с платежными системами
+            // - Отправка подтверждения на email
+
+            alert(`Спасибо за покупку, ${playerName}! Вы приобрели "${currentGameTitle}" за ${currentGamePrice === 0 ? 'бесплатно' : '$' + currentGamePrice.toFixed(2)}. Способ оплаты: ${paymentMethod}. Подтверждение отправлено на ${playerEmail}.`);
+            closeBuyModal();
+        }
+
+        // Закрытие модального окна при клике вне его содержимого
+        window.onclick = function(event) {
+            const modal = document.getElementById("buyModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+                // Очищаем поля при закрытии, если нужно
+                document.getElementById("playerName").value = "";
+                document.getElementById("playerEmail").value = "";
+                document.getElementById("paymentMethod").value = "card";
+            }
+        }
+    </script>
+</body>
+</html>
